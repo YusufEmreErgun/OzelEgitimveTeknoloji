@@ -1,0 +1,1452 @@
+/* ==========================================================================
+   Vücudumu Keşfediyorum – UI Components, Cards, Anatomy, Audio, A11y & Quiz
+   ========================================================================== */
+
+/* Cards */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-interactive {
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+/* Badges & Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 1px solid transparent;
+}
+
+.badge-blue { background: var(--color-blue-soft); color: var(--color-blue-dark); border-color: rgba(40, 120, 229, 0.22); }
+.badge-teal { background: var(--color-teal-soft); color: var(--color-teal-dark); border-color: rgba(33, 184, 176, 0.28); }
+.badge-green { background: var(--color-green-soft); color: var(--color-green-dark); border-color: rgba(53, 184, 121, 0.28); }
+.badge-orange { background: var(--color-orange-soft); color: var(--color-orange-dark); border-color: rgba(255, 170, 66, 0.36); }
+.badge-purple { background: var(--color-purple-soft); color: var(--color-purple-dark); border-color: rgba(137, 101, 216, 0.28); }
+.badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-subtle); }
+
+.system-code-tag {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  letter-spacing: 0.04em;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  min-height: 44px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-blue-dark);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(25, 91, 181, 0.24);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #144A96;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--color-blue);
+  color: var(--color-blue-dark);
+}
+
+.btn-soft {
+  background: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+}
+
+.btn-soft:hover:not(:disabled) {
+  background: #DCEBFE;
+}
+
+.btn-success {
+  background: var(--color-green-dark);
+  color: #FFFFFF;
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #13613B;
+}
+
+.btn-dark {
+  background: #1B273B;
+  color: #FFFFFF;
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: #0F172A;
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  min-height: 36px;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.listen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(40, 120, 229, 0.35);
+  background: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  min-height: 38px;
+  transition: all var(--transition-fast);
+}
+
+.listen-btn:hover {
+  background: var(--color-blue-dark);
+  color: #FFFFFF;
+  border-color: var(--color-blue-dark);
+}
+
+.listen-btn.is-speaking {
+  background: var(--color-teal-dark);
+  color: #FFFFFF;
+  border-color: var(--color-teal-dark);
+}
+
+/* Hero Section Styling */
+.hero-title {
+  margin: 14px 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.hero-lead {
+  margin: 0 0 22px;
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-visual-box {
+  background: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, rgba(40, 120, 229, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(40, 120, 229, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-quick-quiz {
+  background: linear-gradient(135deg, #1E63C6 0%, #3E6BE8 55%, #6B5CE7 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: 0 12px 28px rgba(40, 120, 229, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+html[data-contrast="high"] .hero-quick-quiz {
+  background: #0B1320;
+  border: 2px solid #0B1320;
+}
+
+.hero-quick-quiz h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.hero-quick-quiz p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-progress-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Circular Progress Ring */
+.progress-ring-wrap {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+}
+
+.progress-ring-svg {
+  transform: rotate(-90deg);
+  width: 82px;
+  height: 82px;
+}
+
+.progress-ring-track {
+  fill: none;
+  stroke: var(--bg-subtle);
+  stroke-width: 8;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke: var(--color-blue);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 450ms ease;
+}
+
+.progress-ring-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+/* Mini System Quick List (inspired by "My disciplines" card in reference) */
+.quick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.quick-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-main);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.quick-list-item:hover {
+  background: var(--bg-surface);
+  border-color: var(--color-blue);
+  transform: translateX(2px);
+}
+
+.quick-list-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* System Cards */
+.system-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  border-top: 4px solid var(--sys-accent, var(--color-blue));
+}
+
+.system-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.system-visual-thumb {
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  background: var(--sys-soft, var(--color-blue-soft));
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.system-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.system-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.system-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.system-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Journey Strip */
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 820px) {
+  .journey-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 11px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-blue) 0%, var(--color-teal) 100%);
+  transition: width 400ms ease;
+}
+
+/* ==========================================================================
+   Interactive Anatomy Explorer
+   ========================================================================== */
+.anatomy-viewport-card {
+  padding: 20px;
+}
+
+.anatomy-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.83rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-height: 36px;
+}
+
+.filter-pill:hover {
+  border-color: var(--color-blue);
+  color: var(--text-primary);
+}
+
+.filter-pill[aria-pressed="true"],
+.filter-pill.is-active {
+  background: var(--color-blue-dark);
+  border-color: var(--color-blue-dark);
+  color: #FFFFFF;
+}
+
+.anatomy-canvas-stage {
+  position: relative;
+  background: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, rgba(40, 120, 229, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(40, 120, 229, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  height: 620px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.anatomy-svg-container {
+  transform-origin: 50% 50%;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), filter 420ms ease;
+  height: 580px;
+  width: auto;
+  aspect-ratio: 413 / 740;
+  max-width: 100%;
+  will-change: transform;
+}
+
+.anatomy-svg-container.is-blurred-behind {
+  filter: blur(2px) brightness(0.95);
+}
+
+.anatomy-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+}
+
+/* Top-left Camera Back Button when zoomed into an organ */
+.anatomy-camera-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.anatomy-camera-bar.is-hidden {
+  display: none;
+}
+
+/* Custom Organ Image Animated Showcase Overlay (1.png .. 16.png) */
+.organ-spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 24px 24px;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.96) 0%, rgba(240, 246, 255, 0.92) 65%, rgba(235, 243, 254, 0.88) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: scale(0.84);
+  pointer-events: none;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.organ-spotlight-overlay.is-visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.organ-spotlight-frame {
+  position: relative;
+  width: min(440px, 92%);
+  max-height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-radius: 26px;
+  background: #FFFFFF;
+  border: 2px solid rgba(40, 120, 229, 0.28);
+  box-shadow: 0 22px 52px rgba(36, 50, 74, 0.16);
+}
+
+.organ-spotlight-img {
+  max-width: 100%;
+  max-height: 410px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  animation: spotlightFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes spotlightFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.organ-spotlight-caption {
+  margin-top: 14px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 7px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Zoom Focus Reticle Ring on Stage Center */
+.anatomy-focus-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-blue-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.anatomy-focus-badge.is-hidden {
+  display: none;
+}
+
+/* Interactive Organ Hotspots & Glows on Real Human Anatomy Image */
+.organ-group {
+  cursor: pointer;
+  outline: none;
+  transition: opacity var(--transition-fast);
+}
+
+.organ-zone {
+  fill: rgba(40, 120, 229, 0.04);
+  stroke: transparent;
+  stroke-width: 2;
+  transition: fill var(--transition-fast), stroke var(--transition-fast), opacity var(--transition-fast);
+}
+
+.organ-group:hover .organ-zone,
+.organ-group:focus-visible .organ-zone {
+  fill: rgba(40, 120, 229, 0.22);
+  stroke: #195BB5;
+  stroke-width: 2.5;
+}
+
+.organ-group.is-selected .organ-zone {
+  fill: rgba(40, 120, 229, 0.26);
+  stroke: #195BB5;
+  stroke-width: 3;
+}
+
+.organ-group.is-system-match .organ-zone {
+  fill: rgba(33, 184, 176, 0.22);
+  stroke: #117570;
+  stroke-width: 2.2;
+}
+
+.organ-group.is-dimmed {
+  opacity: 0.26;
+}
+
+.organ-pin {
+  cursor: pointer;
+}
+
+.organ-pin-ring {
+  fill: none;
+  stroke: #2878E5;
+  stroke-width: 2.5;
+  opacity: 0;
+}
+
+.organ-group.is-selected .organ-pin-ring {
+  opacity: 0.9;
+  animation: organPinPulse 1.8s infinite ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes organPinPulse {
+  0% { transform: scale(1); opacity: 0.85; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+.organ-group:hover .organ-pin-circle,
+.organ-group.is-selected .organ-pin-circle {
+  fill: #195BB5;
+}
+
+.system-flow-path {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 8 6;
+  opacity: 0.92;
+  animation: flowDash 1.4s linear infinite;
+}
+
+@keyframes flowDash {
+  to { stroke-dashoffset: -28; }
+}
+
+/* Floating Stumed-inspired Callout Card on Canvas */
+.anatomy-callout-card {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 15;
+  width: min(230px, calc(100% - 32px));
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.anatomy-callout-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.anatomy-callout-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .anatomy-callout-card {
+    position: static;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+}
+
+/* Real Magnified Organ Lens in Detail Panel */
+.magnified-organ-box {
+  background: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, rgba(40, 120, 229, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(40, 120, 229, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 165px;
+}
+
+.magnified-lens-frame {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2.5px solid var(--color-blue);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+}
+
+.magnified-lens-img {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+
+.magnified-lens-crosshair {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.magnified-lens-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  border: 2.5px solid #2878E5;
+  background: rgba(40, 120, 229, 0.22);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.magnified-lens-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* Floating Tooltip on Anatomy Canvas */
+.anatomy-tooltip {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 24;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-md);
+  max-width: 260px;
+  pointer-events: none;
+  font-size: 0.86rem;
+}
+
+.magnified-custom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+  background: #FFFFFF;
+}
+
+.anatomy-tooltip strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 0.94rem;
+}
+
+/* Zoom Controls (Bottom Right, inspired by reference UI) */
+.anatomy-zoom-bar {
+  position: sticky;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.zoom-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 5px 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.zoom-value {
+  font-weight: 800;
+  font-size: 0.86rem;
+  min-width: 48px;
+  text-align: center;
+}
+
+/* Organ Quick Selector Chips (Keyboard & Non-Color Access) */
+.organ-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.organ-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-main);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.organ-chip:hover {
+  border-color: var(--color-blue);
+  background: var(--color-blue-soft);
+}
+
+.organ-chip.is-selected {
+  background: var(--color-blue-dark);
+  border-color: var(--color-blue-dark);
+  color: #FFFFFF;
+}
+
+.pin-num-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.organ-chip.is-selected .pin-num-badge {
+  background: #FFFFFF;
+  color: var(--color-blue-dark);
+}
+
+/* Organ Detail Info Panel */
+.organ-detail-panel {
+  position: sticky;
+  top: calc(var(--header-height) + 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-kv-item {
+  background: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.info-kv-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.info-kv-value {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   System Detail & Step-by-Step Visual Walkthrough
+   ========================================================================== */
+.stepper-box {
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.stepper-track {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.step-dot-btn {
+  flex: 1;
+  min-width: 110px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.step-dot-btn.is-active {
+  background: var(--color-blue-soft);
+  border-color: var(--color-blue-dark);
+  color: var(--color-blue-dark);
+}
+
+.step-stage {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.glossary-card {
+  background: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.glossary-card dt {
+  font-weight: 800;
+  color: var(--color-purple-dark);
+  margin-bottom: 4px;
+  font-size: 0.92rem;
+}
+
+.glossary-card dd {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* Inter-System Connection Diagram */
+.connection-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.connection-node-card {
+  flex: 1;
+  min-width: 210px;
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+}
+
+/* ==========================================================================
+   Learning Activities & Quiz UI
+   ========================================================================== */
+.instruction-banner {
+  background: var(--info-bg);
+  border: 1.5px solid rgba(40, 120, 229, 0.3);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.instruction-banner.is-hidden {
+  display: none;
+}
+
+.feedback-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  font-size: 0.94rem;
+}
+
+.feedback-box.is-correct {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.feedback-box.is-incorrect {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.option-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.option-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-height: 48px;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--color-blue);
+  background: var(--color-blue-soft);
+}
+
+.option-btn.is-selected {
+  border-color: var(--color-blue-dark);
+  background: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+  font-weight: 700;
+}
+
+.option-btn.is-correct-choice {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.option-btn.is-wrong-choice {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.option-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.84rem;
+  flex-shrink: 0;
+}
+
+/* Matching Activity */
+.matching-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+@media (max-width: 680px) {
+  .matching-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-item-btn {
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface);
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.match-item-btn.is-active {
+  border-color: var(--color-blue-dark);
+  background: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+}
+
+.match-item-btn.is-matched {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+/* Ordering Activity (Drag + Keyboard Up/Down) */
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  cursor: grab;
+}
+
+.order-item.is-dragging {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.order-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Persistent Audio Control Bar
+   ========================================================================== */
+.audio-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  width: min(720px, calc(100% - 24px));
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 12px 18px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.audio-dock.is-hidden {
+  display: none;
+}
+
+.audio-dock-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+  flex: 1;
+}
+
+.audio-pulse-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-teal);
+  flex-shrink: 0;
+}
+
+.audio-pulse-dot.is-playing {
+  animation: pulseDot 1.3s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.6; }
+}
+
+.audio-dock-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Accessibility Slide-Over Drawer
+   ========================================================================== */
+.a11y-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  z-index: 400;
+}
+
+.a11y-backdrop.is-hidden {
+  display: none;
+}
+
+.a11y-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100vw);
+  background: var(--bg-surface);
+  border-left: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  z-index: 450;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(0);
+  transition: transform var(--transition-base);
+}
+
+.a11y-drawer.is-hidden {
+  display: none;
+}
+
+.a11y-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.a11y-drawer-body {
+  padding: 18px 22px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.a11y-group {
+  background: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.a11y-group-title {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.segmented-control {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 6px;
+}
+
+.seg-btn {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--color-blue-dark);
+  border-color: var(--color-blue-dark);
+  color: #FFFFFF;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.toggle-row + .toggle-row {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.toggle-switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
+}
+
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  transition: transform var(--transition-fast);
+}
+
+.toggle-switch[aria-checked="true"] {
+  background: var(--color-blue-dark);
+  border-color: var(--color-blue-dark);
+}
+
+.toggle-switch[aria-checked="true"]::after {
+  transform: translateX(20px);
+  border-color: #FFFFFF;
+}
+
+/* Stat Cards in Learning Report */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Help Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-overlay.is-hidden {
+  display: none;
+}
+
+.modal-dialog {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Utility Helpers */
+.flex-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.flex-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-0 { margin-bottom: 0; }
+.text-secondary { color: var(--text-secondary); }
+.text-sm { font-size: 0.88rem; }

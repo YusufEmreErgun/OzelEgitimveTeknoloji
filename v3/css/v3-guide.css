@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Vücudumu Keşfediyorum (Sürüm 3) – Kaybolmama Rehberi, 3 Renkli Durum Kutucukları
+   (Yeşil: Tamamlandı • Turuncu: Devam Ediyor • Beyaz: Yapılmadı) & Düzey Seçici
+   ========================================================================== */
+
+:root {
+  --box-done-bg: #E6F8EE;
+  --box-done-border: #22A06B;
+  --box-done-text: #115E3C;
+
+  --box-prog-bg: #FFF3E0;
+  --box-prog-border: #EB8A1F;
+  --box-prog-text: #8F4800;
+
+  --box-todo-bg: #FFFFFF;
+  --box-todo-border: #CBD5E1;
+  --box-todo-text: #475569;
+}
+
+html[data-contrast="high"] {
+  --box-done-bg: #D4F7E2;
+  --box-done-border: #08522D;
+  --box-done-text: #063A1F;
+
+  --box-prog-bg: #FFE7C2;
+  --box-prog-border: #8A4300;
+  --box-prog-text: #5C2B00;
+
+  --box-todo-bg: #FFFFFF;
+  --box-todo-border: #0B1320;
+  --box-todo-text: #0B1320;
+}
+
+/* Universal Status Box Tokens */
+.status-box-done {
+  background: var(--box-done-bg) !important;
+  border: 2px solid var(--box-done-border) !important;
+  color: var(--box-done-text) !important;
+}
+
+.status-box-progress {
+  background: var(--box-prog-bg) !important;
+  border: 2px solid var(--box-prog-border) !important;
+  color: var(--box-prog-text) !important;
+}
+
+.status-box-todo {
+  background: var(--box-todo-bg) !important;
+  border: 2px solid var(--box-todo-border) !important;
+  color: var(--box-todo-text) !important;
+}
+
+/* Persistent Orientation & Progress Strip (Never Lose Your Place!) */
+.orientation-strip {
+  background: var(--bg-surface);
+  border-bottom: 1.5px solid var(--border-subtle);
+  padding: 12px 0;
+  box-shadow: 0 4px 14px rgba(36, 50, 74, 0.04);
+}
+
+.orientation-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.orientation-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.where-am-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+}
+
+.where-am-i-sep {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Learning Level Quick Selector Pills */
+.level-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  flex-wrap: wrap;
+}
+
+.level-switcher-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  padding: 0 8px;
+}
+
+.level-pill-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  min-height: 32px;
+  transition: all var(--transition-fast);
+}
+
+.level-pill-btn:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.level-pill-btn[aria-pressed="true"] {
+  background: var(--color-blue-dark);
+  color: #FFFFFF;
+  border-color: var(--color-blue-dark);
+}
+
+/* Bottom Row of Orientation Bar: 9 System Boxes + Legend + Next Button */
+.orientation-map-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sys-box-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-status-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 34px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.mini-status-box:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.mini-status-box.is-current-route {
+  box-shadow: 0 0 0 3px rgba(235, 138, 31, 0.32);
+}
+
+.legend-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-swatch {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* Big Status Card Indicator on System & Activity Cards */
+.card-status-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* Home Resume Banner (Turuncu Devam Et Kartı) */
+.resume-banner {
+  background: var(--box-prog-bg);
+  border: 2px solid var(--box-prog-border);
+  border-radius: var(--radius-lg);
+  padding: 16px 22px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.resume-banner strong {
+  color: var(--box-prog-text);
+  font-size: 1.02rem;
+}
+
+/* Home Learning Level Chooser Cards */
+.level-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 820px) {
+  .level-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .orientation-inner {
+    padding: 0 16px;
+  }
+}
+
+.level-choice-card {
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.level-choice-card:hover {
+  border-color: var(--color-blue);
+  transform: translateY(-2px);
+}
+
+.level-choice-card[aria-pressed="true"] {
+  border-color: var(--color-blue-dark);
+  background: var(--color-blue-soft);
+  box-shadow: 0 6px 18px rgba(25, 91, 181, 0.14);
+}
+
+/* Quiz Question Map Boxes (Green / Orange / White) */
+.quiz-map-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 18px;
+}
+
+.quiz-map-box {
+  min-width: 40px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* Friendly Hint Box in Activities & Quiz */
+.hint-reveal-box {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-teal-soft);
+  border: 1.5px solid var(--color-teal-dark);
+  color: var(--color-teal-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* Easy Summary / Deep Note Box on System Pages */
+.level-callout-box {
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(40, 120, 229, 0.28);
+  background: var(--color-blue-soft);
+  margin-top: 14px;
+}
+
+/* Focus Mode (Reduces secondary clutter for ADHD / sensory focus) */
+html[data-focus-mode="true"] .focus-hide {
+  display: none !important;
+}
