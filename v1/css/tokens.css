@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Vücudumu Keşfediyorum – Design Tokens & Accessibility Themes (WCAG 2.2 AA)
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --bg-main: #F7F9FC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFF4FB;
+  --bg-canvas: #F3F6FC;
+
+  --color-blue: #2878E5;
+  --color-blue-dark: #195BB5;
+  --color-blue-soft: #EBF3FE;
+
+  --color-teal: #21B8B0;
+  --color-teal-dark: #117570;
+  --color-teal-soft: #E6F8F7;
+
+  --color-green: #35B879;
+  --color-green-dark: #1A7A4B;
+  --color-green-soft: #E9F9F1;
+
+  --color-orange: #FFAA42;
+  --color-orange-dark: #A65800;
+  --color-orange-soft: #FFF4E6;
+
+  --color-purple: #8965D8;
+  --color-purple-dark: #5C3CA8;
+  --color-purple-soft: #F2EEFC;
+
+  /* Semantic Text & Borders (WCAG 2.2 AA verified >= 4.5:1) */
+  --text-primary: #24324A;
+  --text-secondary: #52637A;
+  --text-muted: #5F7088;
+  --text-inverse: #FFFFFF;
+
+  --border-subtle: #E2E9F3;
+  --border-strong: #C6D3E5;
+
+  /* Feedback */
+  --success-bg: #E8F8F0;
+  --success-border: #35B879;
+  --success-text: #14633D;
+
+  --warning-bg: #FFF5E5;
+  --warning-border: #E58A1A;
+  --warning-text: #8C4A00;
+
+  --danger-bg: #FEF0F0;
+  --danger-border: #DC4C4C;
+  --danger-text: #A52222;
+
+  --info-bg: #EBF3FE;
+  --info-border: #2878E5;
+  --info-text: #1752A3;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Nunito', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-readable: 'Verdana', 'Tahoma', 'Segoe UI', sans-serif;
+  --font-active: var(--font-sans);
+
+  --font-scale: 1;
+  --line-height-base: 1.6;
+  --letter-spacing-base: 0em;
+
+  /* Radii & Shadows (inspired by airy bento edtech cards) */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 2px 8px rgba(36, 50, 74, 0.05);
+  --shadow-md: 0 8px 24px rgba(36, 50, 74, 0.07);
+  --shadow-lg: 0 16px 40px rgba(36, 50, 74, 0.11);
+  --shadow-focus: 0 0 0 3px #FFFFFF, 0 0 0 6px #195BB5;
+
+  /* Motion */
+  --transition-fast: 160ms ease;
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --header-height: 76px;
+  --container-max: 1240px;
+}
+
+/* Font size preferences */
+html[data-font-size="sm"] { --font-scale: 0.92; }
+html[data-font-size="md"] { --font-scale: 1; }
+html[data-font-size="lg"] { --font-scale: 1.14; }
+html[data-font-size="xl"] { --font-scale: 1.28; }
+
+/* Line spacing preferences */
+html[data-line-spacing="normal"] { --line-height-base: 1.6; --letter-spacing-base: 0em; }
+html[data-line-spacing="relaxed"] { --line-height-base: 1.85; --letter-spacing-base: 0.015em; }
+html[data-line-spacing="loose"] { --line-height-base: 2.1; --letter-spacing-base: 0.03em; }
+
+/* Readable font preference */
+html[data-readable-font="true"] {
+  --font-active: var(--font-readable);
+}
+
+/* High Contrast Theme (WCAG AAA focused) */
+html[data-contrast="high"] {
+  --bg-main: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0F4FA;
+  --bg-canvas: #FFFFFF;
+
+  --text-primary: #0B1320;
+  --text-secondary: #1E293B;
+  --text-muted: #1E293B;
+
+  --border-subtle: #1E293B;
+  --border-strong: #0B1320;
+
+  --color-blue: #0047B3;
+  --color-blue-dark: #003585;
+  --color-blue-soft: #DCEBFF;
+
+  --color-teal: #006660;
+  --color-teal-dark: #004D48;
+  --color-teal-soft: #D6F5F3;
+
+  --color-green: #0D6E3D;
+  --color-green-dark: #08522D;
+  --color-green-soft: #D7F5E5;
+
+  --color-orange: #9C4A00;
+  --color-orange-dark: #7A3900;
+  --color-orange-soft: #FFEAD0;
+
+  --color-purple: #4E2A9E;
+  --color-purple-dark: #3B1E7A;
+  --color-purple-soft: #EAE1FF;
+
+  --shadow-sm: none;
+  --shadow-md: 0 0 0 2px #0B1320;
+  --shadow-lg: 0 0 0 3px #0B1320;
+  --shadow-focus: 0 0 0 3px #FFDD00, 0 0 0 6px #0B1320;
+}
+
+/* Reduced Motion */
+html[data-reduced-motion="true"],
+html[data-reduced-motion="true"] * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduced-motion="false"]),
+  html:not([data-reduced-motion="false"]) * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Colorblind-friendly extra visual indicators */
+html[data-colorblind="true"] .cb-badge {
+  border-width: 2px;
+  border-style: dashed;
+  font-weight: 700;
+}
+
+html[data-colorblind="true"] .system-code-tag {
+  display: inline-flex !important;
+}
+
+html[data-colorblind="true"] .status-pill {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Highlight audio guidance buttons when Sesli Yönerge İpuçları is active */
+html[data-audio-hints="true"] .listen-btn {
+  border-width: 2.5px;
+  border-color: var(--color-teal-dark);
+  background: var(--color-teal-soft);
+  color: var(--color-teal-dark);
+  box-shadow: 0 0 0 3px rgba(33, 184, 176, 0.2);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-active);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  line-height: var(--line-height-base);
+  letter-spacing: var(--letter-spacing-base);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Focus indicators (WCAG 2.2 Focus Visible & Focus Appearance) */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: 8px;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-blue-dark);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  background: var(--color-blue-dark);
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-lg);
+}
+
+.skip-link:focus {
+  top: 16px;
+}

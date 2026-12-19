@@ -84,14 +84,10 @@ window.VK = window.VK || {};
     }
 
     const candidates = [
-      'assets/organs/' + pin + '.png',
-      'assets/organs/' + pin + '.webp',
-      'assets/organs/' + pin + '.jpg',
-      'assets/organs/' + pin + '.avif',
-      pin + '.png',
-      pin + '.webp',
-      pin + '.jpg',
-      pin + '.avif'
+      '../assets/organs/' + pin + '.png',
+      '../assets/organs/' + pin + '.webp',
+      '../assets/organs/' + pin + '.jpg',
+      '../assets/organs/' + pin + '.avif'
     ];
 
     let idx = 0;
@@ -135,7 +131,7 @@ window.VK = window.VK || {};
     const top = Math.min(0, Math.max(frame - imgH, rawTop));
     const dotX = Math.max(18, Math.min(frame - 18, left + (z.xPct / 100) * imgW));
     const dotY = Math.max(18, Math.min(frame - 18, top + (z.yPct / 100) * imgH));
-    const imgSrc = (window.VK.ANATOMY_IMAGE && window.VK.ANATOMY_IMAGE.src) || 'assets/human-anatomy.png';
+    const imgSrc = (window.VK.ANATOMY_IMAGE && window.VK.ANATOMY_IMAGE.src) || '../assets/human-anatomy.png';
 
     return '<div class="magnified-lens-frame" role="img" aria-label="Büyütülmüş görünüm: ' + organ.altText + '">' +
       '<img class="magnified-lens-img" src="' + imgSrc + '" alt="" style="width:' + imgW.toFixed(1) + 'px;left:' + left.toFixed(1) + 'px;top:' + top.toFixed(1) + 'px;">' +
@@ -156,7 +152,7 @@ window.VK = window.VK || {};
     const hideLabels = !!opts.quizMode;
     const showNameTags = !!opts.showNameTags && !hideLabels;
     const compact = !!opts.compact;
-    const imgSrc = (window.VK.ANATOMY_IMAGE && window.VK.ANATOMY_IMAGE.src) || 'assets/human-anatomy.png';
+    const imgSrc = (window.VK.ANATOMY_IMAGE && window.VK.ANATOMY_IMAGE.src) || '../assets/human-anatomy.png';
 
     let flowMarkup = '';
     if (activeFilter !== 'all' && SYSTEM_FLOWS[activeFilter] && !hideLabels) {

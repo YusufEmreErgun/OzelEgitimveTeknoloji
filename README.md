@@ -2,13 +2,11 @@
 
 Ortaokul 6. sınıf Fen Bilimleri dersi için **Universal Design for Learning (UDL 3.0)** ve **WCAG 2.2 AA** erişilebilirlik ilkeleri temel alınarak geliştirilmiş etkileşimli, sesli ve görsel insan anatomisi öğrenme platformu.
 
-## Temel Özellikler
-- **9 İnsan Vücudu Sistemi:** 6. sınıf MEB Fen Bilimleri kazanımlarına uyumlu içerikler (Üreme Sistemi ileri düzey ek keşif / 7. sınıf bağlantısı olarak işaretlenmiştir).
-- **Animasyonlu Etkileşimli Anatomi Modeli:** Tam vücut anatomisi üzerinde 16 tıklanabilir/klavye erişimli organ, yumuşak kamera yakınlaştırması, sistem akış yolları ve bölgeye özel detay görselleri.
-- **Sesli Etkileşim (Web Speech API):** Kullanıcı kontrollü Türkçe sesli anlatım, duraklat/devam et/tekrar/hız kontrolü (mikrofon izni gerektirmez).
-- **6 Türlü Öğrenme Etkinlikleri:** Eşleştirme, klavye destekli sıralama, çoktan seçmeli, doğru/yanlış, model üzerinde organı bul ve günlük yaşam senaryoları.
-- **Bilgi Testi ve Öğrenme Raporu:** Kişisel veri toplamadan yerel ilerleme takibi, açıklamalı geri bildirim ve tekrar önerileri.
-- **Kapsamlı Erişilebilirlik Paneli:** Yazı boyutu, yüksek kontrast, renk körlüğü dostu göstergeler, hareket azaltma, okunaklı yazı tipi, satır aralığı ve klavye rehberi.
+## Sürüm Yapısı (Aşamalı Geliştirme Arşivi)
+- **`/` (`index.html`) — Sürüm Merkezi:** Tüm sürümlere tek ekrandan erişim ve karşılaştırma tablosu.
+- **`/v1/` — Sürüm 1 (İlk Sürüm):** Saf vektör SVG insan anatomisi modeli, 9 vücut sistemi, Web Speech API Türkçe sesli anlatım, 6 etkinlik türü, Bilgi Testi, Öğrenme Raporu ve Erişilebilirlik Paneli.
+- **`/v2/` — Sürüm 2 (Güncel Sürüm):** Gerçek tam vücut insan anatomisi görseli, organa tıklayınca animasyonlu kamera yakınlaştırması, sistem akış yolları, 16 bölgeye özel yüksek çözünürlüklü organ görselleri ve sistem sayfalarında canlı vücut haritası.
+- **`/v3/` — Gelecek Revizyonlar:** Sonraki geliştirmeler `v1/` ve `v2/` bozulmadan yeni klasör olarak eklenecektir.
 
-## Çalıştırma
-Saf **HTML5 + CSS3 + JavaScript + SVG** ile geliştirilmiştir; derleme veya harici paket gerektirmez. `index.html` dosyasını tarayıcıda açabilir veya herhangi bir statik sunucuyla (ör. `python -m http.server 8080`) çalıştırabilirsiniz.
+## Canlı Yayın
+- **Vercel:** https://vucudumu-kesfediyorum.vercel.app

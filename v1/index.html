@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr" data-font-size="md" data-contrast="normal" data-colorblind="false" data-reduced-motion="false" data-line-spacing="normal" data-readable-font="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vücudumu Keşfediyorum – 6. sınıf Fen Bilimleri için UDL 3.0 ve WCAG 2.2 uyumlu kapsayıcı, sesli ve etkileşimli insan anatomisi öğrenme platformu.">
+  <title>Vücudumu Keşfediyorum (Sürüm 1) – Kapsayıcı Fen Bilimleri Platformu</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!-- Klavye ve Ekran Okuyucu İçin İçeriğe Atla Bağlantısı -->
+  <a href="#main-content" class="skip-link">Ana içeriğe atla</a>
+
+  <!-- Ekran Okuyucu Canlı Duyuru Bölgesi -->
+  <div id="sr-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Üst Navigasyon -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#ana-sayfa" class="brand-link" data-route="ana-sayfa" aria-label="Vücudumu Keşfediyorum Ana Sayfa">
+        <span class="brand-logo-wrap" id="brand-logo-slot" aria-hidden="true"></span>
+        <span class="brand-text-group">
+          <span>Vücudumu Keşfediyorum</span>
+          <span class="brand-subtitle">6. Sınıf Fen Bilimleri • Kapsayıcı Öğrenme</span>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Ana Gezinme">
+        <button type="button" class="nav-btn" data-route="ana-sayfa">Ana Sayfa</button>
+        <button type="button" class="nav-btn" data-route="kesfet">Vücudumu Keşfet</button>
+        <button type="button" class="nav-btn" data-route="etkinlikler">Öğrenme Etkinlikleri</button>
+        <button type="button" class="nav-btn" data-route="test">Bilgi Testi</button>
+        <button type="button" class="nav-btn" data-route="rapor">Öğrenme Raporum</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="../index.html" class="btn btn-soft btn-sm" aria-label="Sürüm seçim ekranına dön" title="Tüm sürümler arasında geçiş yap">← Sürümler (S1)</a>
+        <button type="button" class="a11y-trigger-btn" id="a11y-open-btn" aria-expanded="false" aria-controls="a11y-drawer" aria-label="Erişilebilirlik ayarlarını aç">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="4.5" r="2"></circle>
+            <path d="M5 8.5h14"></path>
+            <path d="M12 8.5v5.5"></path>
+            <path d="M9 20l3-6 3 6"></path>
+          </svg>
+          <span class="a11y-trigger-label">Erişilebilirlik</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Menüyü aç veya kapat">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik Alanı -->
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div class="container" id="app-view">
+      <!-- Dinamik Sayfa İçeriği -->
+    </div>
+  </main>
+
+  <!-- Alt Bilgi ve Bilimsel Kaynak Özeti -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-heading">Vücudumu Keşfediyorum</h2>
+        <p class="footer-text">Ortaokul 6. sınıf Fen Bilimleri öğrencileri için Universal Design for Learning (UDL 3.0) ve WCAG 2.2 AA erişilebilirlik ilkeleri temel alınarak tasarlanan kapsayıcı dijital öğrenme platformu.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Bilimsel ve Müfredat Kaynakları</h2>
+        <ul class="footer-list">
+          <li>T.C. MEB 6. Sınıf Fen Bilimleri Öğretim Programı ve Ders Kitabı</li>
+          <li>T.C. MEB 7. Sınıf Fen Bilimleri (Üreme Sistemi Ek Keşif Referansı)</li>
+          <li>CAST UDL 3.0 &amp; W3C WCAG 2.2 AA Standartları</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Erişilebilirlik ve Gizlilik</h2>
+        <p class="footer-text">Mikrofon izni gerektirmez, kişisel veri toplamaz ve üçüncü taraflarla paylaşım yapmaz. Tüm ayarlar ve ilerleme verileri yalnızca cihazınızda yerel olarak saklanır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Kalıcı Ses Kontrol Çubuğu (Yalnızca Kullanıcı Başlattığında Aktif) -->
+  <aside id="audio-dock" class="audio-dock is-hidden" role="region" aria-label="Sesli anlatım kontrol paneli">
+    <div class="audio-dock-info">
+      <span id="audio-pulse-dot" class="audio-pulse-dot" aria-hidden="true"></span>
+      <div>
+        <strong id="audio-dock-title" style="display:block;font-size:0.9rem;">Sesli Anlatım</strong>
+        <span id="audio-dock-state" class="text-sm text-secondary" aria-live="polite">Hazır</span>
+      </div>
+    </div>
+    <div class="audio-dock-controls">
+      <button type="button" class="btn btn-secondary btn-sm" id="audio-pause-btn" aria-label="Sesli anlatımı duraklat">Duraklat</button>
+      <button type="button" class="btn btn-primary btn-sm" id="audio-resume-btn" aria-label="Sesli anlatıma devam et" hidden>Devam Et</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="audio-restart-btn" aria-label="Sesli anlatımı baştan başlat">Tekrar</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="audio-stop-btn" aria-label="Sesli anlatımı durdur">Durdur</button>
+      <label class="sr-only" for="audio-dock-rate">Ses hızı</label>
+      <select id="audio-dock-rate" class="btn btn-secondary btn-sm" aria-label="Ses okuma hızı">
+        <option value="0.75">0.75x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+      </select>
+      <button type="button" class="btn btn-secondary btn-icon" id="audio-close-btn" aria-label="Ses çubuğunu kapat">✕</button>
+    </div>
+  </aside>
+
+  <!-- Erişilebilirlik Ayarları Yan Paneli -->
+  <div id="a11y-backdrop" class="a11y-backdrop is-hidden" aria-hidden="true"></div>
+  <aside id="a11y-drawer" class="a11y-drawer is-hidden" role="dialog" aria-modal="true" aria-labelledby="a11y-drawer-title">
+    <div class="a11y-drawer-header">
+      <div>
+        <h2 id="a11y-drawer-title" style="margin:0;font-size:1.15rem;font-weight:800;">Erişilebilirlik Ayarları</h2>
+        <span class="text-sm text-secondary">Tercihlerin tüm sayfalarda geçerlidir.</span>
+      </div>
+      <button type="button" class="btn btn-secondary btn-icon" id="a11y-close-btn" aria-label="Erişilebilirlik panelini kapat">✕</button>
+    </div>
+
+    <div class="a11y-drawer-body">
+      <!-- A. Yazı Boyutu -->
+      <div class="a11y-group">
+        <h3 class="a11y-group-title">Yazı Boyutu</h3>
+        <div class="segmented-control" role="group" aria-label="Yazı boyutu seçimi">
+          <button type="button" class="seg-btn" data-a11y-fontsize="sm" aria-pressed="false">Küçük</button>
+          <button type="button" class="seg-btn" data-a11y-fontsize="md" aria-pressed="true">Normal</button>
+          <button type="button" class="seg-btn" data-a11y-fontsize="lg" aria-pressed="false">Büyük</button>
+          <button type="button" class="seg-btn" data-a11y-fontsize="xl" aria-pressed="false">Çok Büyük</button>
+        </div>
+      </div>
+
+      <!-- B & C. Kontrast ve Renk Seçenekleri -->
+      <div class="a11y-group">
+        <h3 class="a11y-group-title">Görünüm, Kontrast ve Renk</h3>
+        <div class="toggle-row">
+          <div>
+            <strong>Yüksek Kontrast Modu</strong>
+            <div class="text-sm text-secondary">Metin ve kenarlıkları maksimum karşıtlığa getirir.</div>
+          </div>
+          <button type="button" role="switch" id="a11y-high-contrast" class="toggle-switch" aria-checked="false" aria-label="Yüksek kontrast modunu aç veya kapat"></button>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <strong>Renk Körlüğü Dostu Göstergeler</strong>
+            <div class="text-sm text-secondary">Sistem kodları, çizgili kenarlıklar ve metin işaretleri ekler.</div>
+          </div>
+          <button type="button" role="switch" id="a11y-colorblind" class="toggle-switch" aria-checked="false" aria-label="Renk körlüğü dostu göstergeleri aç veya kapat"></button>
+        </div>
+      </div>
+
+      <!-- D. Sesli Anlatım -->
+      <div class="a11y-group">
+        <h3 class="a11y-group-title">Sesli Anlatım (Türkçe)</h3>
+        <div class="toggle-row">
+          <div>
+            <strong>Sesli Anlatım ve Geri Bildirim</strong>
+            <div class="text-sm text-secondary">Dinle butonlarını ve sesli geri bildirimleri etkinleştirir.</div>
+          </div>
+          <button type="button" role="switch" id="a11y-speech-enabled" class="toggle-switch" aria-checked="true" aria-label="Sesli anlatımı aç veya kapat"></button>
+        </div>
+        <div style="margin-top:10px;">
+          <div class="text-sm" style="font-weight:700;margin-bottom:6px;">Ses Okuma Hızı</div>
+          <div class="segmented-control" role="group" aria-label="Ses hızı seçimi">
+            <button type="button" class="seg-btn" data-a11y-rate="0.75" aria-pressed="false">0.75x</button>
+            <button type="button" class="seg-btn" data-a11y-rate="1" aria-pressed="true">1.0x</button>
+            <button type="button" class="seg-btn" data-a11y-rate="1.25" aria-pressed="false">1.25x</button>
+            <button type="button" class="seg-btn" data-a11y-rate="1.5" aria-pressed="false">1.5x</button>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <label for="a11y-voice-select" class="text-sm" style="display:block;font-weight:700;margin-bottom:6px;">Ses Seçeneği</label>
+          <select id="a11y-voice-select" class="btn btn-secondary btn-sm" style="width:100%;justify-content:flex-start;"></select>
+          <p id="a11y-speech-support-note" class="text-sm text-secondary" style="margin:6px 0 0;" hidden>Bu cihazda konuşma sentezi desteklenmiyor; tüm metinler yazılı olarak sunulmaya devam etmektedir.</p>
+        </div>
+      </div>
+
+      <!-- E & F. Hareket ve Okunabilirlik -->
+      <div class="a11y-group">
+        <h3 class="a11y-group-title">Hareket ve Okunabilirlik</h3>
+        <div class="toggle-row">
+          <div>
+            <strong>Hareket Azaltma</strong>
+            <div class="text-sm text-secondary">Gereksiz geçiş ve animasyonları devre dışı bırakır.</div>
+          </div>
+          <button type="button" role="switch" id="a11y-reduced-motion" class="toggle-switch" aria-checked="false" aria-label="Hareket azaltmayı aç veya kapat"></button>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <strong>Okunaklı Yazı Tipi</strong>
+            <div class="text-sm text-secondary">Harfleri daha geniş ve net ayırt edilen yazı tipine geçer.</div>
+          </div>
+          <button type="button" role="switch" id="a11y-readable-font" class="toggle-switch" aria-checked="false" aria-label="Okunaklı yazı tipini aç veya kapat"></button>
+        </div>
+        <div style="margin-top:10px;">
+          <div class="text-sm" style="font-weight:700;margin-bottom:6px;">Satır Aralığı</div>
+          <div class="segmented-control" role="group" aria-label="Satır aralığı seçimi">
+            <button type="button" class="seg-btn" data-a11y-linespacing="normal" aria-pressed="true">Normal</button>
+            <button type="button" class="seg-btn" data-a11y-linespacing="relaxed" aria-pressed="false">Geniş</button>
+            <button type="button" class="seg-btn" data-a11y-linespacing="loose" aria-pressed="false">Çok Geniş</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- H. Yardım ve Yönergeler -->
+      <div class="a11y-group">
+        <h3 class="a11y-group-title">Yardım ve Yönergeler</h3>
+        <div class="toggle-row">
+          <div>
+            <strong>Sayfa Yönergelerini Göster</strong>
+            <div class="text-sm text-secondary">Ekranların üstündeki rehber kutularını açık tutar.</div>
+          </div>
+          <button type="button" role="switch" id="a11y-show-instructions" class="toggle-switch" aria-checked="true" aria-label="Sayfa yönergelerini göster veya gizle"></button>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <strong>Sesli Yönerge İpuçları</strong>
+            <div class="text-sm text-secondary">Etkinliklerde sesli yönlendirme butonlarını vurgular.</div>
+          </div>
+          <button type="button" role="switch" id="a11y-audio-hints" class="toggle-switch" aria-checked="false" aria-label="Sesli yönerge ipuçlarını aç veya kapat"></button>
+        </div>
+        <div class="flex-row mt-12">
+          <button type="button" class="btn btn-soft btn-sm" id="a11y-help-open-btn" style="flex:1;">Yardım &amp; Klavye Rehberi</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="a11y-reset-btn">Varsayılana Dön</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Yardım ve Klavye Kısayolları Modalı -->
+  <div id="help-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-dialog">
+      <div class="flex-between" style="margin-bottom:14px;">
+        <h2 id="help-modal-title" style="margin:0;font-size:1.3rem;">Yardım ve Klavye Rehberi</h2>
+        <button type="button" class="btn btn-secondary btn-icon" id="help-modal-close" aria-label="Yardım penceresini kapat">✕</button>
+      </div>
+      <p class="text-secondary"><strong>Vücudumu Keşfediyorum</strong> platformunu fare, dokunmatik ekran veya yalnızca klavye ile rahatça kullanabilirsin.</p>
+      <ul class="footer-list" style="margin:12px 0 18px;gap:10px;">
+        <li><strong>Tab / Shift + Tab:</strong> Sayfadaki butonlar, menüler ve anatomi modelindeki organlar arasında sırayla gezin.</li>
+        <li><strong>Enter veya Boşluk:</strong> Odaklandığın organı, etkinliği veya butonu etkinleştir.</li>
+        <li><strong>Esc:</strong> Açık olan Erişilebilirlik panelini veya Yardım penceresini kapat.</li>
+        <li><strong>Sıralama Etkinlikleri:</strong> Sürükle-bırak yerine her kartın yanındaki <em>Yukarı</em> ve <em>Aşağı</em> butonlarıyla klavyeden kolayca sıralama yapabilirsin.</li>
+        <li><strong>Sesli Anlatım:</strong> Ses hiçbir zaman kendiliğinden başlamaz. <em>Dinle</em> butonuna tıkladığında altta açılan kontrol çubuğundan duraklatabilir, devam ettirebilir veya hızı değiştirebilirsin.</li>
+      </ul>
+      <div class="flex-row">
+        <button type="button" class="listen-btn" id="help-modal-listen">🔊 Rehberi Sesli Dinle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modüler Uygulama Betikleri (Sunucu veya doğrudan dosya açılımıyla uyumlu) -->
+  <script defer src="js/data/systems.js"></script>
+  <script defer src="js/data/organs.js"></script>
+  <script defer src="js/data/activities.js"></script>
+  <script defer src="js/data/quiz.js"></script>
+  <script defer src="js/core/storage.js"></script>
+  <script defer src="js/core/speech.js"></script>
+  <script defer src="js/core/accessibility.js"></script>
+  <script defer src="js/components/icons.js"></script>
+  <script defer src="js/components/anatomySvg.js"></script>
+  <script defer src="js/components/systemDetail.js"></script>
+  <script defer src="js/components/activityEngine.js"></script>
+  <script defer src="js/components/quizEngine.js"></script>
+  <script defer src="js/components/reportView.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
